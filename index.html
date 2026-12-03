@@ -34,7 +34,7 @@ a{color:var(--acc2)}
 <text x="678" y="64" font-weight="600">Speech engine</text><text x="678" y="82" font-size="11.5" class="q">swappable TTS</text>
 <text x="486" y="131" font-size="11.5">Character Baseline (the actor)</text></g>
 <text x="12" y="22" font-size="14" font-weight="600" fill="currentColor">One actor's habits are enforced on every line; the LLM only directs the scene</text></svg>
-<p class="q">The idea behind it: a general-purpose TTS learns an average over thousands of speakers, so individual quirks get washed out, and even its accents come out generic. Goffy goes the other way: it collapses the generalist into <i>one specific actor</i>, with his own pace, pauses, hesitations and emotional range. The next stage trains the voice itself, so the actor's own laugh, breath and intonation come from the model, not just from rules.</p>
+<p class="q">The idea behind it: AI voice acting today is stuck between two routes. Zero-shot cloning with general models keeps a voice's identity stable, but those models average thousands of speakers, so a character's own quirks (how he says "uh", his verbal tics, his breathing, his intonation) are washed out and every voice sounds alike. Fine-tuning on one speaker captures those quirks, but the model collapses into one fixed reading style and can no longer be directed. Goffy builds one actor on two coupled layers: a <b>behaviour layer</b> (shown on this page) that directs every line within the character's habits, and an <b>acoustic layer</b>, the next stage, that fine-tunes the voice itself on one distinctive speaker while keeping it directable.</p>
 
 <h2>1 · Same voice, with and without Goffy</h2>
 <p class="lead">5 game scenes, voiced by the tavern keeper. Left: the speech engine on its own. Right: the same engine, driven by the plan Goffy's LLM wrote from the scene alone.</p>
@@ -184,7 +184,7 @@ a{color:var(--acc2)}
 <li>Working end to end: scene and line → LLM plan (Claude Sonnet) → Compiler enforcing the Character Baseline → open-source TTS (IndexTTS-2.5; CosyVoice3 as a second engine), covered by an automated test suite; every clip is checked automatically (Whisper word-sequence check, prosody, speaker similarity).</li>
 <li>Pilot listening (one listener, the author, so pilot evidence only). In a blind comparison with this voice, 2 takes per condition, clips in random order: automatic Goffy was rated good on 8 of 12 clips, plain TTS on 0 of 12. On 5 of 6 lines Goffy's better take was rated above plain TTS's better take; on the sixth (a whisper) both failed.</li>
 <li>Known weak spot: whispering. With this voice neither condition sounded like a whisper (all 4 clips rated poor), so that scene is not shown here; it depends on the engine's whisper reference and is being worked on.</li>
-<li>Next: a blind listening study with 15–30 listeners (naturalness, expressiveness, character consistency), and training a specialised “actor” voice on consented recordings, tested for whether it keeps its identity <i>and</i> stays directable.</li>
+<li>Next: the acoustic layer, one fine-tuned personality actor that keeps a speaker's own fillers, breathing and intonation and stays directable. It is first validated on an open single-speaker dataset with labelled styles. Then comes a blind listening study with 15–30 listeners covering both layers: same-voice, same-line ablations of the Baseline, and zero-shot clone vs fine-tuned actor.</li>
 </ul>
 
 <footer>
