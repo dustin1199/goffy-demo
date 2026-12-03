@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goffy — AI voice actors</title>
+<meta name="description" content="Goffy: character-consistent AI voice acting for game NPCs — MSc thesis prototype, Warsaw University of Technology.">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--q:#5f6368;--line:#e2dfd8;--card:#fff;--acc:#b5532a;--acc2:#2f6f8f;}
+@media (prefers-color-scheme:dark){:root{--bg:#151618;--fg:#ececec;--q:#a3a7ad;--line:#2c2e33;--card:#1d1f22;--acc:#e08a5c;--acc2:#7fb6d3;}}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Georgia,'Times New Roman',serif}
+main{max-width:880px;margin:0 auto;padding:40px 16px 64px} h1{font-size:34px;line-height:1.15;margin:0 0 8px}
+h2{font:600 13px/1.4 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin:48px 0 4px}
+h2+p.lead{margin-top:4px} h3{font-size:19px;margin:0 0 4px} .lead{font-size:18px;color:var(--fg)} .q,.situation,figcaption span,.meta{color:var(--q)}
+.by{font:14px system-ui,sans-serif;color:var(--q);margin-bottom:24px} svg{width:100%;height:auto;color:var(--fg);margin:16px 0} svg .accent{stroke:var(--acc);stroke-width:2} svg .q{fill:var(--q)}
+.scene{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 18px 12px;margin:14px 0}
+.situation{font-style:italic;margin:0 0 6px} .line{font-size:18px;margin:6px 0 10px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px} @media (max-width:640px){.pair{grid-template-columns:1fr}}
+figure{margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:8px} figure.goffy,figure.goffy-1{border-color:var(--acc)} figure.goffy-2{border-color:var(--acc2)}
+figcaption{font:600 14px system-ui,sans-serif;margin-bottom:6px} figcaption span{font-weight:400;margin-left:6px}
+audio{width:100%;height:36px} details{margin-top:10px;font:14px system-ui,sans-serif} summary{cursor:pointer;color:var(--q)}
+code{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap} figure .plan{margin:8px 0 2px} .why{color:var(--fg)}
+table{border-collapse:collapse;width:100%;font:14px system-ui,sans-serif;margin:12px 0} th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left} th{color:var(--q);font-weight:600}
+ul{padding-left:20px} li{margin:4px 0} footer{margin-top:56px;font:13px/1.6 system-ui,sans-serif;color:var(--q);border-top:1px solid var(--line);padding-top:16px}
+a{color:var(--acc2)}
+</style></head><body><main>
+<h1>Goffy: AI voice actors that stay in character</h1>
+<p class="by">Jiaju Luo · MSc thesis prototype · Faculty of Electronics and Information Technology, Warsaw University of Technology · December 2026</p>
+<p class="lead">Game NPCs need thousands of voiced lines that no studio can record by hand. Today's AI voices can sound right one sentence at a time, but they have no stable personality. Goffy treats each voice as an <b>actor</b>: a persistent set of speaking habits is enforced on every line, and a language model directs each scene like an actor preparing a script.</p>
+<svg viewBox="0 0 760 150" role="img" aria-label="Goffy pipeline: scene and line, Performance Planner, Compiler with Character Baseline, speech engine">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-width="1.25"><rect x="12" y="40" width="150" height="56" rx="8"/><rect x="204" y="40" width="160" height="56" rx="8"/><rect x="406" y="40" width="160" height="56" rx="8" class="accent"/><rect x="608" y="40" width="140" height="56" rx="8"/><rect x="406" y="112" width="160" height="30" rx="8" stroke-dasharray="4 3"/>
+<path d="M162 68H200" marker-end="url(#a)"/><path d="M364 68H402" marker-end="url(#a)"/><path d="M566 68H604" marker-end="url(#a)"/><path d="M486 112V100" marker-end="url(#a)"/><path d="M406 127H284V100" marker-end="url(#a)"/></g>
+<g font-size="13" text-anchor="middle" fill="currentColor"><text x="87" y="64" font-weight="600">Scene + line</text><text x="87" y="82" font-size="11.5" class="q">from the game</text>
+<text x="284" y="64" font-weight="600">Performance Planner</text><text x="284" y="82" font-size="11.5" class="q">LLM: how to deliver it</text>
+<text x="486" y="64" font-weight="600">Compiler</text><text x="486" y="82" font-size="11.5" class="q">enforces the habits</text>
+<text x="678" y="64" font-weight="600">Speech engine</text><text x="678" y="82" font-size="11.5" class="q">swappable TTS</text>
+<text x="486" y="131" font-size="11.5">Character Baseline (the actor)</text></g>
+<text x="12" y="22" font-size="14" font-weight="600" fill="currentColor">One actor's habits are enforced on every line; the LLM only directs the scene</text></svg>
+<p class="q">The idea behind it: a general-purpose TTS learns an average over thousands of speakers, so individual quirks get washed out, and even its accents come out generic. Goffy goes the other way: it collapses the generalist into <i>one specific actor</i>, with his own pace, pauses, hesitations and emotional range. The next stage trains the voice itself, so the actor's own laugh, breath and intonation come from the model, not just from rules.</p>
+
+<h2>1 · Same voice, with and without Goffy</h2>
+<p class="lead">5 game scenes, voiced by the tavern keeper. Left: the speech engine on its own. Right: the same engine, driven by the plan Goffy's LLM wrote from the scene alone.</p>
+<p class="q">Each clip is the better of two takes, picked in a blind comparison by the author. Open “What the Planner decided” to see the plan and its reasoning.</p>
+
+<article class="scene">
+  <h3>The traitor returns</h3>
+  <p class="situation">His former partner, who sold him out to the city guard years ago, has just walked back into the tavern. The room has gone quiet; regulars are watching.</p>
+  <p class="line">“You shouldn&#x27;t have come back here. Not after what you did.”</p>
+  <div class="pair">
+    <figure><figcaption>Plain TTS <span>same voice, no plan</span></figcaption>
+      <audio controls preload="none" src="audio/ab_D1_threat_plain.mp3"></audio></figure>
+    <figure class="goffy"><figcaption>Goffy <span>automatic plan</span></figcaption>
+      <audio controls preload="none" src="audio/ab_D1_threat_goffy.mp3"></audio></figure>
+  </div>
+  <details><summary>What the Planner decided</summary>
+    <p class="plan"><code>You shouldn&#x27;t have come back here. [pause 700] Not after what you did.</code></p>
+    <p class="meta">threatening · intensity 0.6 · pace ×0.9</p>
+    <p class="why">Goffy is slow to anger but frightening when pushed, so he plays it cold and controlled, not loud, which makes his point without starting a fight. A long pause after the first sentence lets the silence do the work, and the slightly slow pace adds weight.</p>
+  </details>
+</article>
+<article class="scene">
+  <h3>An old friend at the door</h3>
+  <p class="situation">An old friend he fell out with, and assumed would never come, appears at the door of his birthday supper.</p>
+  <p class="line">“I didn&#x27;t think you&#x27;d actually show up tonight. Really.”</p>
+  <div class="pair">
+    <figure><figcaption>Plain TTS <span>same voice, no plan</span></figcaption>
+      <audio controls preload="none" src="audio/ab_D2_surprise_plain.mp3"></audio></figure>
+    <figure class="goffy"><figcaption>Goffy <span>automatic plan</span></figcaption>
+      <audio controls preload="none" src="audio/ab_D2_surprise_goffy.mp3"></audio></figure>
+  </div>
+  <details><summary>What the Planner decided</summary>
+    <p class="plan"><code>I didn&#x27;t think you&#x27;d {uh} actually show up tonight. [pause 400] Really.</code></p>
+    <p class="meta">warm · intensity 0.6 · pace ×0.92</p>
+    <p class="why">Caught off guard by the old friend&#x27;s arrival, he hesitates once with &quot;uh&quot;, then lets a silence land before &quot;Really.&quot; so the warmth and emotion come through without gushing. A slightly slower pace carries the awkward tenderness.</p>
+  </details>
+</article>
+<article class="scene">
+  <h3>Bandits over the ridge</h3>
+  <p class="situation">Bandits are coming over the ridge. He pushes a terrified traveller toward the escape route behind the stables.</p>
+  <p class="line">“Take the left path. Don&#x27;t stop. Not until you reach the river.”</p>
+  <div class="pair">
+    <figure><figcaption>Plain TTS <span>same voice, no plan</span></figcaption>
+      <audio controls preload="none" src="audio/ab_D3_urgent_plain.mp3"></audio></figure>
+    <figure class="goffy"><figcaption>Goffy <span>automatic plan</span></figcaption>
+      <audio controls preload="none" src="audio/ab_D3_urgent_goffy.mp3"></audio></figure>
+  </div>
+  <details><summary>What the Planner decided</summary>
+    <p class="plan"><code>Take the left path. Don&#x27;t stop. [pause 300] Not until you reach the river.</code></p>
+    <p class="meta">urgent · intensity 0.75 · pace ×1.1</p>
+    <p class="why">Bandits are close, so the delivery is hurried and firm, with clipped commands. A single short beat before &quot;Not until you reach the river&quot; gives the final instruction weight without slowing her down.</p>
+  </details>
+</article>
+<article class="scene">
+  <h3>The missed funeral</h3>
+  <p class="situation">His younger sister apologises for missing their father&#x27;s funeral.</p>
+  <p class="line">“It&#x27;s fine. Really, it&#x27;s fine.”</p>
+  <div class="pair">
+    <figure><figcaption>Plain TTS <span>same voice, no plan</span></figcaption>
+      <audio controls preload="none" src="audio/ab_D5_sad_plain.mp3"></audio></figure>
+    <figure class="goffy"><figcaption>Goffy <span>automatic plan</span></figcaption>
+      <audio controls preload="none" src="audio/ab_D5_sad_goffy.mp3"></audio></figure>
+  </div>
+  <details><summary>What the Planner decided</summary>
+    <p class="plan"><code>It&#x27;s fine. [pause 400] Really, [pause 300] it&#x27;s fine.</code></p>
+    <p class="meta">sad · intensity 0.6 · pace ×0.9</p>
+    <p class="why">He is hiding deep hurt to spare her, so the words come low and slow with a heavy sadness. The pauses let his control wobble, and the repeated reassurance sounds like he is also convincing himself. No hesitation sound, because he isn&#x27;t caught off guard. He is holding himself steady.</p>
+  </details>
+</article>
+<article class="scene">
+  <h3>Questioned by the watch</h3>
+  <p class="situation">The town watch captain asks where he was the night the granary burned. He was nearby, didn&#x27;t do it, and knows how it looks.</p>
+  <p class="line">“I wasn&#x27;t there. I mean, I was, but not then.”</p>
+  <div class="pair">
+    <figure><figcaption>Plain TTS <span>same voice, no plan</span></figcaption>
+      <audio controls preload="none" src="audio/ab_D6_nervous_plain.mp3"></audio></figure>
+    <figure class="goffy"><figcaption>Goffy <span>automatic plan</span></figcaption>
+      <audio controls preload="none" src="audio/ab_D6_nervous_goffy.mp3"></audio></figure>
+  </div>
+  <details><summary>What the Planner decided</summary>
+    <p class="plan"><code>I wasn&#x27;t there. [pause 400] I mean, {uh} I was, [pause 300] but not then.</code></p>
+    <p class="meta">nervous · intensity 0.6 · pace ×1.08</p>
+    <p class="why">He blurts &quot;I wasn&#x27;t there,&quot; then realizes how it sounds and backpedals with a hesitation. Nervous fits an innocent man who knows how it looks, and the slightly quick pace suggests he&#x27;s tripping over himself. The words are unchanged, with markup only.</p>
+  </details>
+</article>
+
+<h2>2 · Two actors, same situations</h2>
+<p class="lead">An older tavern keeper and a young apprentice herbalist face the same five situations, each with their own line. Same pipeline; only the Character Baseline differs.</p>
+<table><tr><th></th><th>Goffy-1 (tavern keeper)</th><th>Goffy-2 (apprentice herbalist)</th></tr>
+<tr><td>Habitual pace (baseline)</td><td>×1.00, pauses ~380 ms</td><td>×1.08, pauses ~260 ms</td></tr>
+<tr><td>Hesitation sound</td><td>“uh”, at most 1 per line</td><td>“um”, at most 2 per line</td></tr>
+<tr><td>Emotional ceiling</td><td>0.85</td><td>0.95</td></tr>
+<tr><td>Measured pace</td><td>1.32 words/s</td><td>2.68 words/s</td></tr>
+<tr><td>Measured pitch (median)</td><td>124 Hz</td><td>276 Hz</td></tr>
+<tr><td>Voice match: own vs other reference</td><td>0.78 vs 0.23</td><td>0.82 vs 0.34</td></tr></table>
+<p class="q">Voice match = CAM++ speaker-embedding cosine similarity; measured over 10 clips per actor.</p>
+
+<article class="scene"><p class="situation">Dusk. A traveller nobody in town knows comes in out of the cold.</p><div class="pair">
+    <figure class="goffy-1"><figcaption>Goffy-1 <span>tavern keeper</span></figcaption>
+      <p class="line">“Evening. Don&#x27;t get many strangers this time of year.”</p>
+      <audio controls preload="none" src="audio/cast_S1_stranger_goffy-1.mp3"></audio>
+      <p class="plan"><code>Evening. [pause 400] Don&#x27;t get many strangers this time of year.</code></p></figure>
+    <figure class="goffy-2"><figcaption>Goffy-2 <span>apprentice herbalist</span></figcaption>
+      <p class="line">“Oh! Hi! Are you new here? Where did you come from?”</p>
+      <audio controls preload="none" src="audio/cast_S1_stranger_goffy-2.mp3"></audio>
+      <p class="plan"><code>Oh! Hi! Are you new here? [pause 150] Where did you come from?</code></p></figure></div></article>
+<article class="scene"><p class="situation">Word arrives that the river bridge has been washed away by the storm.</p><div class="pair">
+    <figure class="goffy-1"><figcaption>Goffy-1 <span>tavern keeper</span></figcaption>
+      <p class="line">“Bridge is gone. Nobody&#x27;s crossing tonight.”</p>
+      <audio controls preload="none" src="audio/cast_S2_bridge_goffy-1.mp3"></audio>
+      <p class="plan"><code>Bridge is gone. [pause 400] Nobody&#x27;s crossing tonight.</code></p></figure>
+    <figure class="goffy-2"><figcaption>Goffy-2 <span>apprentice herbalist</span></figcaption>
+      <p class="line">“The bridge is gone. All of it. What do we do now?”</p>
+      <audio controls preload="none" src="audio/cast_S2_bridge_goffy-2.mp3"></audio>
+      <p class="plan"><code>The bridge is gone. [pause 350] All of it. [pause 300] {um} What do we do now?</code></p></figure></div></article>
+<article class="scene"><p class="situation">A shady customer quietly asks for help with something dishonest.</p><div class="pair">
+    <figure class="goffy-1"><figcaption>Goffy-1 <span>tavern keeper</span></figcaption>
+      <p class="line">“No. I won&#x27;t be part of that.”</p>
+      <audio controls preload="none" src="audio/cast_S3_refuse_goffy-1.mp3"></audio>
+      <p class="plan"><code>No. [pause 400] I won&#x27;t be part of that.</code></p></figure>
+    <figure class="goffy-2"><figcaption>Goffy-2 <span>apprentice herbalist</span></figcaption>
+      <p class="line">“I really can&#x27;t. My master would never forgive me.”</p>
+      <audio controls preload="none" src="audio/cast_S3_refuse_goffy-2.mp3"></audio>
+      <p class="plan"><code>I really can&#x27;t. [pause 350] My master would never forgive me.</code></p></figure></div></article>
+<article class="scene"><p class="situation">Night, on the road just outside town. Something is moving in the trees.</p><div class="pair">
+    <figure class="goffy-1"><figcaption>Goffy-1 <span>tavern keeper</span></figcaption>
+      <p class="line">“Keep your voice down. They&#x27;re close.”</p>
+      <audio controls preload="none" src="audio/cast_S4_danger_goffy-1.mp3"></audio>
+      <p class="plan"><code>Keep your voice down. [pause 300] They&#x27;re close.</code></p></figure>
+    <figure class="goffy-2"><figcaption>Goffy-2 <span>apprentice herbalist</span></figcaption>
+      <p class="line">“Wait, did you hear that? I think something&#x27;s out there.”</p>
+      <audio controls preload="none" src="audio/cast_S4_danger_goffy-2.mp3"></audio>
+      <p class="plan"><code>Wait, [pause 200] did you hear that? [pause 400] I think something&#x27;s out there.</code></p></figure></div></article>
+<article class="scene"><p class="situation">A friend who went missing on the mountain for three days walks back in.</p><div class="pair">
+    <figure class="goffy-1"><figcaption>Goffy-1 <span>tavern keeper</span></figcaption>
+      <p class="line">“You came back. I thought we&#x27;d lost you.”</p>
+      <audio controls preload="none" src="audio/cast_S5_return_goffy-1.mp3"></audio>
+      <p class="plan"><code>You came back. [pause 500] I thought we&#x27;d {uh} lost you.</code></p></figure>
+    <figure class="goffy-2"><figcaption>Goffy-2 <span>apprentice herbalist</span></figcaption>
+      <p class="line">“You&#x27;re back! I was so worried, I almost went looking for you myself!”</p>
+      <audio controls preload="none" src="audio/cast_S5_return_goffy-2.mp3"></audio>
+      <p class="plan"><code>You&#x27;re back! [pause 200] I was so worried, I almost went looking for you myself!</code></p></figure></div></article>
+
+<h2>3 · Where it stands</h2>
+<ul>
+<li>Working end to end: scene and line → LLM plan (Claude Sonnet) → Compiler enforcing the Character Baseline → open-source TTS (IndexTTS-2.5; CosyVoice3 as a second engine). 32 automated tests; every clip is checked automatically (Whisper word check, prosody, speaker similarity).</li>
+<li>Pilot listening (one listener, the author, so pilot evidence only). In a blind comparison with this voice, 2 takes per condition, clips in random order: automatic Goffy was rated good on 8 of 12 clips, plain TTS on 0 of 12. On 5 of 6 lines Goffy's better take was rated above plain TTS's better take; on the sixth (a whisper) both failed.</li>
+<li>Known weak spot: whispering. With this voice neither condition sounded like a whisper (all 4 clips rated poor), so that scene is not shown here; it depends on the engine's whisper reference and is being worked on.</li>
+<li>Next: a blind listening study with 15–30 listeners (naturalness, expressiveness, character consistency), and training a specialised “actor” voice on consented recordings, tested for whether it keeps its identity <i>and</i> stays directable.</li>
+</ul>
+
+<footer>
+Voices: Goffy-1 from the EARS dataset (speaker p090) and Goffy-2 from Expresso (speaker ex04), both CC BY-NC 4.0, used for non-commercial research. Speech engine: IndexTTS-2.5 (bilibili), used under the bilibili Model Use License. Planner: Claude (Anthropic). Contact: jiaju.luo.stud@pw.edu.pl
+</footer>
+</main></body></html>
