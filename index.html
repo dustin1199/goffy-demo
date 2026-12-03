@@ -124,13 +124,14 @@ a{color:var(--acc2)}
 <h2>2 · Two actors, same situations</h2>
 <p class="lead">An older tavern keeper and a young apprentice herbalist face the same five situations, each with their own line. Same pipeline; only the Character Baseline differs.</p>
 <table><tr><th></th><th>Goffy-1 (tavern keeper)</th><th>Goffy-2 (apprentice herbalist)</th></tr>
-<tr><td>Habitual pace (baseline)</td><td>×1.00, pauses ~380 ms</td><td>×1.08, pauses ~260 ms</td></tr>
+<tr><td>Habitual pace (baseline, relative to own reference voice)</td><td>×1.00, pauses ~380 ms</td><td>×1.08, pauses ~260 ms</td></tr>
 <tr><td>Hesitation sound</td><td>“uh”, at most 1 per line</td><td>“um”, at most 2 per line</td></tr>
 <tr><td>Emotional ceiling</td><td>0.85</td><td>0.95</td></tr>
-<tr><td>Measured pace</td><td>1.32 words/s</td><td>2.68 words/s</td></tr>
-<tr><td>Measured pitch (median)</td><td>124 Hz</td><td>276 Hz</td></tr>
+<tr><td>Measured speaking rate (pauses included)</td><td>1.32 words/s</td><td>2.68 words/s</td></tr>
+<tr><td>Measured articulation rate (pauses of 250 ms+ removed)</td><td>1.45 words/s</td><td>2.82 words/s</td></tr>
+<tr><td>Measured pitch (median)</td><td>123 Hz</td><td>275 Hz</td></tr>
 <tr><td>Voice match: own vs other reference</td><td>0.78 vs 0.23</td><td>0.82 vs 0.34</td></tr></table>
-<p class="q">Voice match = CAM++ speaker-embedding cosine similarity; measured over 10 clips per actor.</p>
+<p class="q">Habitual pace is relative to each actor's own reference voice, so the measured rates also reflect how fast the two reference speakers talk and the different lines; a same-voice, same-line comparison of Baselines is part of the planned study. Voice match = CAM++ speaker-embedding cosine similarity. Measured over 10 clips per actor.</p>
 
 <article class="scene"><p class="situation">Dusk. A traveller nobody in town knows comes in out of the cold.</p><div class="pair">
     <figure class="goffy-1"><figcaption>Goffy-1 <span>tavern keeper</span></figcaption>
@@ -180,7 +181,7 @@ a{color:var(--acc2)}
 
 <h2>3 · Where it stands</h2>
 <ul>
-<li>Working end to end: scene and line → LLM plan (Claude Sonnet) → Compiler enforcing the Character Baseline → open-source TTS (IndexTTS-2.5; CosyVoice3 as a second engine). 32 automated tests; every clip is checked automatically (Whisper word check, prosody, speaker similarity).</li>
+<li>Working end to end: scene and line → LLM plan (Claude Sonnet) → Compiler enforcing the Character Baseline → open-source TTS (IndexTTS-2.5; CosyVoice3 as a second engine), covered by an automated test suite; every clip is checked automatically (Whisper word-sequence check, prosody, speaker similarity).</li>
 <li>Pilot listening (one listener, the author, so pilot evidence only). In a blind comparison with this voice, 2 takes per condition, clips in random order: automatic Goffy was rated good on 8 of 12 clips, plain TTS on 0 of 12. On 5 of 6 lines Goffy's better take was rated above plain TTS's better take; on the sixth (a whisper) both failed.</li>
 <li>Known weak spot: whispering. With this voice neither condition sounded like a whisper (all 4 clips rated poor), so that scene is not shown here; it depends on the engine's whisper reference and is being worked on.</li>
 <li>Next: a blind listening study with 15–30 listeners (naturalness, expressiveness, character consistency), and training a specialised “actor” voice on consented recordings, tested for whether it keeps its identity <i>and</i> stays directable.</li>
