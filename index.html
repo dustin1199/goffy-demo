@@ -3,105 +3,177 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>Goffy: Character-Consistent NPC Voice Synthesis (Audio Demo)</title>
 <meta name="description" content="Audio companion page for Goffy: character-consistent voice acting for game NPCs (MSc thesis prototype, Warsaw University of Technology).">
 <style>
 :root {
-  --bg: #ffffff;
-  --surface: #f6f8fa;
-  --surface-alt: #f0f4f8;
-  --fg: #1f2328;
-  --muted: #59636e;
-  --border: #d1d9e0;
-  --accent: #1f4e79;
-  --accent-bg: #f3f7fb;
-  --actor2: #2b5d4e;
-  --actor2-bg: #f3f8f6;
-  --code-bg: #eff2f5;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0d1117;
-    --surface: #161b22;
-    --surface-alt: #1c222b;
-    --fg: #e6edf3;
-    --muted: #8b949e;
-    --border: #30363d;
-    --accent: #6cb6ff;
-    --accent-bg: #131d29;
-    --actor2: #7ee787;
-    --actor2-bg: #12211b;
-    --code-bg: #21262d;
-  }
+  color-scheme: light;
+  --canvas: #eef2f6;
+  --card: #ffffff;
+  --subtle: #f8fafc;
+  --fg: #0f172a;
+  --body: #334155;
+  --muted: #64748b;
+  --border: #cbd5e1;
+  --border-soft: #e2e8f0;
+
+  --blue: #2563eb;
+  --blue-dark: #1d4ed8;
+  --blue-soft: #eff6ff;
+  --blue-border: #bfdbfe;
+
+  --teal: #059669;
+  --teal-dark: #047857;
+  --teal-soft: #ecfdf5;
+  --teal-border: #a7f3d0;
+
+  --indigo: #4f46e5;
+  --indigo-soft: #eef2ff;
+  --indigo-border: #c7d2fe;
+
+  --code-bg: #f1f5f9;
 }
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--canvas);
   color: var(--fg);
-  font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.top-stripe {
+  height: 5px;
+  background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 55%, #059669 100%);
 }
 main {
-  max-width: 860px;
+  max-width: 920px;
   margin: 0 auto;
-  padding: 36px 20px 64px;
+  padding: 28px 18px 64px;
 }
-header {
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 18px;
+
+/* Hero header card */
+.hero {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px 26px 20px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
   margin-bottom: 24px;
 }
-.doc-tag {
-  font: 600 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  color: var(--muted);
-  margin: 0 0 6px;
+.affil-badge {
+  display: inline-block;
+  font: 600 11.5px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--blue-dark);
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-border);
+  padding: 3px 9px;
+  border-radius: 5px;
+  margin-bottom: 10px;
 }
 h1 {
-  font-size: 26px;
+  font-size: 27px;
   line-height: 1.25;
-  font-weight: 650;
+  font-weight: 750;
   margin: 0 0 8px;
-  letter-spacing: -0.01em;
+  color: var(--fg);
+  letter-spacing: -0.015em;
 }
 .subtitle {
-  margin: 0 0 12px;
-  color: var(--muted);
-  font-size: 14px;
+  margin: 0 0 16px;
+  color: var(--body);
+  font-size: 15px;
 }
 nav.toc {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 16px;
-  font-size: 13.5px;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-soft);
 }
 nav.toc a {
-  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--body);
+  background: var(--subtle);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 6px;
   text-decoration: none;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
 nav.toc a:hover {
-  text-decoration: underline;
+  background: var(--blue-soft);
+  border-color: var(--blue);
+  color: var(--blue-dark);
+}
+
+/* Section containers */
+.module-section {
+  margin-top: 32px;
+}
+.section-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.sec-num {
+  font: 700 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #ffffff;
+  background: var(--blue);
+  padding: 5px 8px;
+  border-radius: 5px;
+}
+.sec-num.sec-teal {
+  background: var(--teal);
+}
+.sec-num.sec-slate {
+  background: #334155;
 }
 h2 {
-  font-size: 19px;
-  font-weight: 650;
-  margin: 42px 0 10px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid var(--border);
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--fg);
 }
-p {
-  margin: 0 0 12px;
+.section-intro {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+.section-intro p {
+  margin: 0 0 10px;
+  color: var(--body);
+}
+.section-intro p:last-child {
+  margin-bottom: 0;
 }
 .note {
   font-size: 13.5px;
-  color: var(--muted);
+  color: var(--muted) !important;
 }
-/* Pipeline block */
-.pipeline-box {
-  margin: 18px 0;
+
+/* Overview + Pipeline module */
+.overview-card {
+  background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 4px;
-  background: var(--surface);
-  padding: 14px 16px;
+  border-radius: 10px;
+  padding: 20px 24px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+.overview-card p {
+  margin: 0 0 12px;
+  color: var(--body);
+}
+.pipeline-box {
+  margin-top: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--subtle);
+  padding: 16px;
 }
 .pipeline-steps {
   display: grid;
@@ -110,53 +182,72 @@ p {
   align-items: stretch;
 }
 .p-step {
-  background: var(--bg);
+  background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 3px;
-  padding: 9px 10px;
+  border-top: 3px solid #64748b;
+  border-radius: 6px;
+  padding: 10px 11px;
+}
+.p-step.p-plan {
+  border-top-color: var(--blue);
 }
 .p-step.p-core {
-  border-color: var(--accent);
+  border-top-color: var(--indigo);
+  background: var(--indigo-soft);
+  border-color: var(--indigo-border);
+  border-top-width: 3px;
+}
+.p-step.p-tts {
+  border-top-color: var(--teal);
 }
 .p-num {
-  font: 600 11px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font: 700 10.5px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color: var(--muted);
   display: block;
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
+.p-step.p-plan .p-num { color: var(--blue-dark); }
+.p-step.p-core .p-num { color: var(--indigo); }
+.p-step.p-tts .p-num { color: var(--teal-dark); }
 .p-name {
-  font-weight: 600;
+  font-weight: 700;
   font-size: 13.5px;
   display: block;
-  margin-bottom: 3px;
+  margin-bottom: 4px;
+  color: var(--fg);
 }
 .p-desc {
   font-size: 12px;
-  line-height: 1.4;
-  color: var(--muted);
+  line-height: 1.45;
+  color: var(--body);
   display: block;
 }
 .p-arrow {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 15px;
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 16px;
 }
 .pipeline-foot {
-  margin-top: 10px;
-  padding-top: 8px;
-  border-top: 1px dashed var(--border);
+  margin-top: 12px;
+  padding: 9px 12px;
+  background: var(--card);
+  border: 1px solid var(--indigo-border);
+  border-left: 4px solid var(--indigo);
+  border-radius: 5px;
   font-size: 12.5px;
-  color: var(--muted);
+  color: var(--body);
 }
 .pipeline-foot code {
-  background: var(--code-bg);
+  background: var(--indigo-soft);
+  color: var(--indigo);
+  font-weight: 600;
   padding: 1px 5px;
   border-radius: 3px;
 }
-@media (max-width: 700px) {
+@media (max-width: 740px) {
   .pipeline-steps {
     grid-template-columns: 1fr;
   }
@@ -164,131 +255,194 @@ p {
     display: none;
   }
 }
-/* Sample blocks */
-.sample {
+
+/* Sample Cards */
+.sample-card {
+  background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 4px;
-  margin: 14px 0;
+  border-radius: 9px;
+  margin: 16px 0;
   overflow: hidden;
-  background: var(--bg);
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.05);
 }
 .sample-head {
-  background: var(--surface);
-  padding: 11px 14px;
-  border-bottom: 1px solid var(--border);
+  background: var(--subtle);
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--border-soft);
 }
 .sample-title {
-  font-size: 15px;
-  margin-bottom: 3px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 15.5px;
+  margin-bottom: 6px;
 }
-.idx {
-  font: 600 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  color: var(--muted);
-  margin-right: 6px;
+.badge-num {
+  font: 700 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--blue-dark);
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-border);
+  padding: 4px 7px;
+  border-radius: 4px;
+}
+.badge-num.badge-teal {
+  color: var(--teal-dark);
+  background: var(--teal-soft);
+  border-color: var(--teal-border);
+}
+.emo-pill {
+  margin-left: auto;
+  font: 600 11.5px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--indigo);
+  background: var(--indigo-soft);
+  border: 1px solid var(--indigo-border);
+  padding: 4px 8px;
+  border-radius: 999px;
 }
 .ctx {
   font-size: 13.5px;
-  color: var(--muted);
-  margin: 0 0 6px;
-}
-.goal {
-  color: var(--fg);
-  opacity: 0.85;
-}
-.dialogue {
-  font-size: 15.5px;
-  font-weight: 500;
-  margin: 4px 0 0;
-}
-.dialogue-sm {
-  font-size: 14.5px;
+  color: var(--body);
   margin: 0 0 8px;
 }
+.ctx-tight {
+  margin-bottom: 0;
+}
+.goal {
+  color: var(--muted);
+}
+.dialogue-box {
+  background: var(--card);
+  border: 1px solid var(--border-soft);
+  border-left: 3px solid var(--blue);
+  border-radius: 4px;
+  padding: 7px 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* Audio panes */
 .ab-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 14px 18px;
+  background: var(--card);
 }
-.col {
-  padding: 12px 14px;
-}
-.col + .col {
-  border-left: 1px solid var(--border);
-}
-.col-goffy, .col-goffy-1 {
-  background: var(--accent-bg);
-}
-.col-goffy-2 {
-  background: var(--actor2-bg);
-}
-@media (max-width: 640px) {
+@media (max-width: 660px) {
   .ab-grid {
     grid-template-columns: 1fr;
   }
-  .col + .col {
-    border-left: none;
-    border-top: 1px solid var(--border);
-  }
 }
-.col-label {
-  font-size: 13px;
-  font-weight: 600;
-  margin-bottom: 6px;
+.audio-pane {
+  border-radius: 7px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
 }
-.col-goffy .col-label, .col-goffy-1 .col-label {
-  color: var(--accent);
+.pane-plain {
+  background: var(--subtle);
+  border-color: var(--border);
 }
-.col-goffy-2 .col-label {
-  color: var(--actor2);
+.pane-goffy, .pane-goffy-1 {
+  background: var(--blue-soft);
+  border-color: var(--blue-border);
 }
-.col-label .sub {
-  font-weight: 400;
+.pane-goffy-2 {
+  background: var(--teal-soft);
+  border-color: var(--teal-border);
+}
+.pane-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.pane-tag {
+  font: 700 11.5px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+.tag-plain {
+  background: #e2e8f0;
+  color: #334155;
+}
+.tag-goffy, .tag-goffy-1 {
+  background: var(--blue);
+  color: #ffffff;
+}
+.tag-goffy-2 {
+  background: var(--teal);
+  color: #ffffff;
+}
+.pane-sub {
+  font-size: 12.5px;
   color: var(--muted);
-  margin-left: 4px;
+}
+.cast-line {
+  margin: 0 0 8px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--fg);
 }
 audio {
   width: 100%;
-  height: 34px;
+  height: 36px;
   display: block;
 }
 .inline-plan {
-  margin-top: 8px;
+  margin-top: 9px;
 }
 .inline-plan code {
   display: block;
-  background: var(--code-bg);
-  padding: 4px 7px;
-  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  padding: 5px 8px;
+  border-radius: 4px;
+  color: var(--fg);
 }
-.tags {
-  font: 11.5px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  color: var(--muted);
-  margin-top: 4px;
+.param-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
 }
+.chip {
+  font: 600 11px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--body);
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  padding: 3px 7px;
+  border-radius: 4px;
+}
+
 /* Compiler trace drawer */
 details.trace {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--border-soft);
   font-size: 13px;
-  background: var(--bg);
+  background: var(--subtle);
 }
 details.trace summary {
-  padding: 7px 14px;
+  padding: 8px 18px;
   cursor: pointer;
-  color: var(--muted);
+  font-weight: 600;
+  color: var(--blue-dark);
   user-select: none;
 }
 details.trace summary:hover {
-  color: var(--fg);
+  background: #f1f5f9;
 }
 .trace-body {
-  padding: 8px 14px 12px;
-  border-top: 1px solid var(--border);
-  background: var(--surface);
+  padding: 10px 18px 14px;
+  border-top: 1px solid var(--border-soft);
+  background: var(--card);
   display: grid;
-  gap: 5px;
+  gap: 6px;
 }
 .trace-body > div {
   display: grid;
-  grid-template-columns: 135px 1fr;
+  grid-template-columns: 140px 1fr;
   gap: 8px;
   align-items: baseline;
 }
@@ -299,7 +453,7 @@ details.trace summary:hover {
   }
 }
 .k {
-  font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font: 700 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color: var(--muted);
 }
 code {
@@ -307,10 +461,23 @@ code {
   white-space: pre-wrap;
   word-break: break-word;
 }
-/* Table */
+.trace-body code {
+  background: var(--code-bg);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* Comparison Table */
+.table-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
 .table-wrap {
   overflow-x: auto;
-  margin: 12px 0;
 }
 table {
   border-collapse: collapse;
@@ -318,103 +485,157 @@ table {
   font-size: 13.5px;
 }
 th, td {
-  border: 1px solid var(--border);
-  padding: 7px 10px;
+  border-bottom: 1px solid var(--border-soft);
+  padding: 9px 14px;
   text-align: left;
 }
+tr:last-child td {
+  border-bottom: none;
+}
 th {
-  background: var(--surface);
-  font-weight: 600;
+  background: var(--subtle);
+  font-weight: 700;
+  color: var(--fg);
+}
+th.th-g1 {
+  color: var(--blue-dark);
+  background: var(--blue-soft);
+}
+th.th-g2 {
+  color: var(--teal-dark);
+  background: var(--teal-soft);
 }
 td.num {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 12.5px;
 }
-ul.notes {
-  padding-left: 20px;
-  margin: 8px 0 0;
-}
-ul.notes li {
-  margin: 7px 0;
-}
-footer {
-  margin-top: 48px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border);
+.table-note {
+  padding: 10px 14px;
+  background: var(--subtle);
+  border-top: 1px solid var(--border-soft);
   font-size: 12.5px;
   color: var(--muted);
+}
+
+/* Status list card */
+.status-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 16px 22px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+ul.notes {
+  padding-left: 18px;
+  margin: 0;
+  color: var(--body);
+}
+ul.notes li {
+  margin: 9px 0;
+}
+ul.notes strong {
+  color: var(--fg);
+}
+
+footer {
+  margin-top: 40px;
+  padding: 16px 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+footer strong {
+  color: var(--body);
 }
 </style>
 </head>
 <body>
+<div class="top-stripe"></div>
 <main>
 
-<header>
-  <p class="doc-tag">MSc Thesis Research Prototype / WEiTI, Warsaw University of Technology</p>
+<header class="hero">
+  <div class="affil-badge">MSc Thesis Research Prototype / WEiTI, Warsaw University of Technology</div>
   <h1>Goffy: Character-Consistent Voice Acting for Game NPCs</h1>
   <p class="subtitle">Audio companion page: behaviour-layer pipeline samples and cross-character conditioning</p>
   <nav class="toc" aria-label="Sections">
-    <a href="#overview">Overview</a>
-    <a href="#ab-comparison">1. Plain TTS vs. Goffy</a>
-    <a href="#two-characters">2. Two-Character Conditioning</a>
-    <a href="#status">3. Status &amp; Limitations</a>
+    <a href="#overview">Overview &amp; Pipeline</a>
+    <a href="#ab-comparison">01. Plain TTS vs. Goffy</a>
+    <a href="#two-characters">02. Two-Character Conditioning</a>
+    <a href="#status">03. Status &amp; Limitations</a>
   </nav>
 </header>
 
-<section id="overview">
+<section id="overview" class="overview-card">
   <p>Zero-shot TTS models can deliver isolated lines with plausible emotion, but they hold no persistent character state from one scene to the next. Pre-training across thousands of speakers smooths away individual vocal habits (fillers, pause cadence, emotional restraint), while naive single-speaker fine-tuning captures those habits at the expense of collapsing into one fixed reading style.</p>
   <p>Goffy models each NPC voice on two coupled layers: an upstream <strong>behaviour layer</strong> (demonstrated below) that plans scene-specific delivery inside hard per-character bounds, and a planned <strong>acoustic layer</strong> that fine-tunes a single-speaker model to retain personal vocal idiosyncrasies without losing emotion and prosody control.</p>
 
   <div class="pipeline-box" role="region" aria-label="Pipeline architecture">
     <div class="pipeline-steps">
       <div class="p-step">
-        <span class="p-num">[1] INPUT</span>
+        <span class="p-num">STEP 1 / INPUT</span>
         <span class="p-name">Scene + Line</span>
         <span class="p-desc">Dialogue text, situational context, and speaker goal from game script.</span>
       </div>
       <div class="p-arrow" aria-hidden="true">&rarr;</div>
-      <div class="p-step">
-        <span class="p-num">[2] PLANNER</span>
+      <div class="p-step p-plan">
+        <span class="p-num">STEP 2 / PLANNER</span>
         <span class="p-name">Performance Plan</span>
         <span class="p-desc">Schema-constrained LLM adds inline pauses/fillers, emotion tag, and relative pace.</span>
       </div>
       <div class="p-arrow" aria-hidden="true">&rarr;</div>
       <div class="p-step p-core">
-        <span class="p-num">[3] COMPILER</span>
+        <span class="p-num">STEP 3 / COMPILER</span>
         <span class="p-name">Baseline Enforcement</span>
         <span class="p-desc">Clamps emotion/pace, caps fillers, drops unsupported tags, and splits segments.</span>
       </div>
       <div class="p-arrow" aria-hidden="true">&rarr;</div>
-      <div class="p-step">
-        <span class="p-num">[4] RENDERER</span>
+      <div class="p-step p-tts">
+        <span class="p-num">STEP 4 / RENDERER</span>
         <span class="p-name">Speech Backend</span>
         <span class="p-desc">Swappable open-weight TTS adapter (IndexTTS-2.5 / CosyVoice3) + Whisper QA.</span>
       </div>
     </div>
     <div class="pipeline-foot">
-      Shared constraint: <code>CharacterBaseline</code> (JSON schema) defines each actor&rsquo;s habitual speech rate, pause distribution, allowed filler tokens, allowed emotion subset, and intensity ceiling. It conditions <strong>[2]</strong> and is deterministically enforced by <strong>[3]</strong>.
+      Shared constraint: <code>CharacterBaseline</code> (JSON schema) defines each actor&rsquo;s habitual speech rate, pause distribution, allowed filler tokens, allowed emotion subset, and intensity ceiling. It conditions <strong>Step 2</strong> and is deterministically enforced by <strong>Step 3</strong>.
     </div>
   </div>
 </section>
 
-<section id="ab-comparison">
-  <h2>1. Same Voice: Plain TTS vs. Goffy Pipeline</h2>
-  <p>5 game dialogue scenes rendered with the same reference speaker (<code>Goffy-1</code>, older tavern keeper). Left: plain IndexTTS-2.5 given only the text and voice reference. Right: the same engine driven by Goffy&rsquo;s automatically generated plan and compiled baseline parameters.</p>
-  <p class="note">Selection protocol: 2 takes were generated per condition and evaluated in a randomized single-listener blind check; each player below presents the higher-rated take of its condition (ties resolved to take 1).</p>
+<section id="ab-comparison" class="module-section">
+  <div class="section-banner">
+    <span class="sec-num">01</span>
+    <h2>Same Voice: Plain TTS vs. Goffy Pipeline</h2>
+  </div>
+  <div class="section-intro">
+    <p>5 game dialogue scenes rendered with the same reference speaker (<code>Goffy-1</code>, older tavern keeper). Left (grey): plain IndexTTS-2.5 given only the text and voice reference. Right (blue): the same engine driven by Goffy&rsquo;s automatically generated plan and compiled baseline parameters.</p>
+    <p class="note">Selection protocol: 2 takes were generated per condition and evaluated in a randomized single-listener blind check; each player below presents the higher-rated take of its condition (ties resolved to take 1).</p>
+  </div>
   
-<div class="sample">
+<div class="sample-card">
   <div class="sample-head">
-    <div class="sample-title"><span class="idx">#01</span> <strong>The traitor returns</strong></div>
+    <div class="sample-title">
+      <span class="badge-num">Scene 01</span>
+      <strong>The traitor returns</strong>
+      <span class="emo-pill">threatening (0.6)</span>
+    </div>
     <p class="ctx">His former partner, who sold him out to the city guard years ago, has just walked back into the tavern. The room has gone quiet; regulars are watching. <span class="goal">Goal: Make it clear the man is not welcome, without starting a fight.</span></p>
-    <p class="dialogue">&ldquo;You shouldn&#x27;t have come back here. Not after what you did.&rdquo;</p>
+    <div class="dialogue-box">&ldquo;You shouldn&#x27;t have come back here. Not after what you did.&rdquo;</div>
   </div>
   <div class="ab-grid">
-    <div class="col">
-      <div class="col-label">Plain TTS <span class="sub">unmodified IndexTTS-2.5</span></div>
+    <div class="audio-pane pane-plain">
+      <div class="pane-head">
+        <span class="pane-tag tag-plain">Plain TTS</span>
+        <span class="pane-sub">unmodified IndexTTS-2.5</span>
+      </div>
       <audio controls preload="none" src="audio/ab_D1_threat_plain.mp3"></audio>
     </div>
-    <div class="col col-goffy">
-      <div class="col-label">Goffy pipeline <span class="sub">planned + baseline-compiled</span></div>
+    <div class="audio-pane pane-goffy">
+      <div class="pane-head">
+        <span class="pane-tag tag-goffy">Goffy Pipeline</span>
+        <span class="pane-sub">planned + baseline-compiled</span>
+      </div>
       <audio controls preload="none" src="audio/ab_D1_threat_goffy.mp3"></audio>
     </div>
   </div>
@@ -427,19 +648,29 @@ footer {
     </div>
   </details>
 </div>
-<div class="sample">
+<div class="sample-card">
   <div class="sample-head">
-    <div class="sample-title"><span class="idx">#02</span> <strong>An old friend at the door</strong></div>
+    <div class="sample-title">
+      <span class="badge-num">Scene 02</span>
+      <strong>An old friend at the door</strong>
+      <span class="emo-pill">warm (0.6)</span>
+    </div>
     <p class="ctx">An old friend he fell out with, and assumed would never come, appears at the door of his birthday supper. <span class="goal">Goal: Welcome him; he is moved and a little awkward.</span></p>
-    <p class="dialogue">&ldquo;I didn&#x27;t think you&#x27;d actually show up tonight. Really.&rdquo;</p>
+    <div class="dialogue-box">&ldquo;I didn&#x27;t think you&#x27;d actually show up tonight. Really.&rdquo;</div>
   </div>
   <div class="ab-grid">
-    <div class="col">
-      <div class="col-label">Plain TTS <span class="sub">unmodified IndexTTS-2.5</span></div>
+    <div class="audio-pane pane-plain">
+      <div class="pane-head">
+        <span class="pane-tag tag-plain">Plain TTS</span>
+        <span class="pane-sub">unmodified IndexTTS-2.5</span>
+      </div>
       <audio controls preload="none" src="audio/ab_D2_surprise_plain.mp3"></audio>
     </div>
-    <div class="col col-goffy">
-      <div class="col-label">Goffy pipeline <span class="sub">planned + baseline-compiled</span></div>
+    <div class="audio-pane pane-goffy">
+      <div class="pane-head">
+        <span class="pane-tag tag-goffy">Goffy Pipeline</span>
+        <span class="pane-sub">planned + baseline-compiled</span>
+      </div>
       <audio controls preload="none" src="audio/ab_D2_surprise_goffy.mp3"></audio>
     </div>
   </div>
@@ -452,19 +683,29 @@ footer {
     </div>
   </details>
 </div>
-<div class="sample">
+<div class="sample-card">
   <div class="sample-head">
-    <div class="sample-title"><span class="idx">#03</span> <strong>Bandits over the ridge</strong></div>
+    <div class="sample-title">
+      <span class="badge-num">Scene 03</span>
+      <strong>Bandits over the ridge</strong>
+      <span class="emo-pill">urgent (0.75)</span>
+    </div>
     <p class="ctx">Bandits are coming over the ridge. He pushes a terrified traveller toward the escape route behind the stables. <span class="goal">Goal: Get her moving immediately.</span></p>
-    <p class="dialogue">&ldquo;Take the left path. Don&#x27;t stop. Not until you reach the river.&rdquo;</p>
+    <div class="dialogue-box">&ldquo;Take the left path. Don&#x27;t stop. Not until you reach the river.&rdquo;</div>
   </div>
   <div class="ab-grid">
-    <div class="col">
-      <div class="col-label">Plain TTS <span class="sub">unmodified IndexTTS-2.5</span></div>
+    <div class="audio-pane pane-plain">
+      <div class="pane-head">
+        <span class="pane-tag tag-plain">Plain TTS</span>
+        <span class="pane-sub">unmodified IndexTTS-2.5</span>
+      </div>
       <audio controls preload="none" src="audio/ab_D3_urgent_plain.mp3"></audio>
     </div>
-    <div class="col col-goffy">
-      <div class="col-label">Goffy pipeline <span class="sub">planned + baseline-compiled</span></div>
+    <div class="audio-pane pane-goffy">
+      <div class="pane-head">
+        <span class="pane-tag tag-goffy">Goffy Pipeline</span>
+        <span class="pane-sub">planned + baseline-compiled</span>
+      </div>
       <audio controls preload="none" src="audio/ab_D3_urgent_goffy.mp3"></audio>
     </div>
   </div>
@@ -477,19 +718,29 @@ footer {
     </div>
   </details>
 </div>
-<div class="sample">
+<div class="sample-card">
   <div class="sample-head">
-    <div class="sample-title"><span class="idx">#04</span> <strong>The missed funeral</strong></div>
+    <div class="sample-title">
+      <span class="badge-num">Scene 04</span>
+      <strong>The missed funeral</strong>
+      <span class="emo-pill">sad (0.6)</span>
+    </div>
     <p class="ctx">His younger sister apologises for missing their father&#x27;s funeral. <span class="goal">Goal: Spare her feelings; he is deeply hurt and barely holding it together.</span></p>
-    <p class="dialogue">&ldquo;It&#x27;s fine. Really, it&#x27;s fine.&rdquo;</p>
+    <div class="dialogue-box">&ldquo;It&#x27;s fine. Really, it&#x27;s fine.&rdquo;</div>
   </div>
   <div class="ab-grid">
-    <div class="col">
-      <div class="col-label">Plain TTS <span class="sub">unmodified IndexTTS-2.5</span></div>
+    <div class="audio-pane pane-plain">
+      <div class="pane-head">
+        <span class="pane-tag tag-plain">Plain TTS</span>
+        <span class="pane-sub">unmodified IndexTTS-2.5</span>
+      </div>
       <audio controls preload="none" src="audio/ab_D5_sad_plain.mp3"></audio>
     </div>
-    <div class="col col-goffy">
-      <div class="col-label">Goffy pipeline <span class="sub">planned + baseline-compiled</span></div>
+    <div class="audio-pane pane-goffy">
+      <div class="pane-head">
+        <span class="pane-tag tag-goffy">Goffy Pipeline</span>
+        <span class="pane-sub">planned + baseline-compiled</span>
+      </div>
       <audio controls preload="none" src="audio/ab_D5_sad_goffy.mp3"></audio>
     </div>
   </div>
@@ -502,19 +753,29 @@ footer {
     </div>
   </details>
 </div>
-<div class="sample">
+<div class="sample-card">
   <div class="sample-head">
-    <div class="sample-title"><span class="idx">#05</span> <strong>Questioned by the watch</strong></div>
+    <div class="sample-title">
+      <span class="badge-num">Scene 05</span>
+      <strong>Questioned by the watch</strong>
+      <span class="emo-pill">nervous (0.6)</span>
+    </div>
     <p class="ctx">The town watch captain asks where he was the night the granary burned. He was nearby, didn&#x27;t do it, and knows how it looks. <span class="goal">Goal: Explain himself; he is flustered and tripping over his words.</span></p>
-    <p class="dialogue">&ldquo;I wasn&#x27;t there. I mean, I was, but not then.&rdquo;</p>
+    <div class="dialogue-box">&ldquo;I wasn&#x27;t there. I mean, I was, but not then.&rdquo;</div>
   </div>
   <div class="ab-grid">
-    <div class="col">
-      <div class="col-label">Plain TTS <span class="sub">unmodified IndexTTS-2.5</span></div>
+    <div class="audio-pane pane-plain">
+      <div class="pane-head">
+        <span class="pane-tag tag-plain">Plain TTS</span>
+        <span class="pane-sub">unmodified IndexTTS-2.5</span>
+      </div>
       <audio controls preload="none" src="audio/ab_D6_nervous_plain.mp3"></audio>
     </div>
-    <div class="col col-goffy">
-      <div class="col-label">Goffy pipeline <span class="sub">planned + baseline-compiled</span></div>
+    <div class="audio-pane pane-goffy">
+      <div class="pane-head">
+        <span class="pane-tag tag-goffy">Goffy Pipeline</span>
+        <span class="pane-sub">planned + baseline-compiled</span>
+      </div>
       <audio controls preload="none" src="audio/ab_D6_nervous_goffy.mp3"></audio>
     </div>
   </div>
@@ -529,201 +790,290 @@ footer {
 </div>
 </section>
 
-<section id="two-characters">
-  <h2>2. Two-Character Conditioning Across Identical Situations</h2>
-  <p>Two distinct characters respond to the same five story situations with their own dialogue lines through the exact same pipeline code; only the <code>CharacterBaseline</code> configuration and reference voice change.</p>
-
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Parameter / Measured Metric</th>
-          <th>Goffy-1 (tavern keeper)</th>
-          <th>Goffy-2 (apprentice herbalist)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Baseline pace (relative to own reference) &amp; typical pause</td>
-          <td class="num">1.00x, ~380 ms</td>
-          <td class="num">1.08x, ~260 ms</td>
-        </tr>
-        <tr>
-          <td>Allowed filler token &amp; per-line cap</td>
-          <td class="num">&ldquo;uh&rdquo; (max 1/line)</td>
-          <td class="num">&ldquo;um&rdquo; (max 2/line)</td>
-        </tr>
-        <tr>
-          <td>Emotion intensity ceiling</td>
-          <td class="num">0.85</td>
-          <td class="num">0.95</td>
-        </tr>
-        <tr>
-          <td>Measured speaking rate (pauses included, n=10)</td>
-          <td class="num">1.32 words/s</td>
-          <td class="num">2.68 words/s</td>
-        </tr>
-        <tr>
-          <td>Measured articulation rate (pauses &ge;250 ms excluded)</td>
-          <td class="num">1.45 words/s</td>
-          <td class="num">2.82 words/s</td>
-        </tr>
-        <tr>
-          <td>Measured median F0</td>
-          <td class="num">123 Hz</td>
-          <td class="num">275 Hz</td>
-        </tr>
-        <tr>
-          <td>CAM++ speaker similarity (own vs. other reference)</td>
-          <td class="num">0.78 vs. 0.23</td>
-          <td class="num">0.82 vs. 0.34</td>
-        </tr>
-      </tbody>
-    </table>
+<section id="two-characters" class="module-section">
+  <div class="section-banner">
+    <span class="sec-num sec-teal">02</span>
+    <h2>Two-Character Conditioning Across Identical Situations</h2>
   </div>
-  <p class="note">Note on rate metrics: baseline pace multipliers act relative to each speaker&rsquo;s reference audio, so measured word rates reflect both the baseline settings and differences in reference speaker speed and line phrasing. Isolating the baseline on identical voices and lines is part of the planned controlled evaluation.</p>
+  <div class="section-intro">
+    <p>Two distinct characters respond to the same five story situations with their own dialogue lines through the exact same pipeline code; only the <code>CharacterBaseline</code> configuration and reference voice change.</p>
+  </div>
+
+  <div class="table-card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Parameter / Measured Metric</th>
+            <th class="th-g1">Goffy-1 (tavern keeper)</th>
+            <th class="th-g2">Goffy-2 (apprentice herbalist)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Baseline pace (relative to own reference) &amp; typical pause</td>
+            <td class="num">1.00x, ~380 ms</td>
+            <td class="num">1.08x, ~260 ms</td>
+          </tr>
+          <tr>
+            <td>Allowed filler token &amp; per-line cap</td>
+            <td class="num">&ldquo;uh&rdquo; (max 1/line)</td>
+            <td class="num">&ldquo;um&rdquo; (max 2/line)</td>
+          </tr>
+          <tr>
+            <td>Emotion intensity ceiling</td>
+            <td class="num">0.85</td>
+            <td class="num">0.95</td>
+          </tr>
+          <tr>
+            <td>Measured speaking rate (pauses included, n=10)</td>
+            <td class="num">1.32 words/s</td>
+            <td class="num">2.68 words/s</td>
+          </tr>
+          <tr>
+            <td>Measured articulation rate (pauses &ge;250 ms excluded)</td>
+            <td class="num">1.45 words/s</td>
+            <td class="num">2.82 words/s</td>
+          </tr>
+          <tr>
+            <td>Measured median F0</td>
+            <td class="num">123 Hz</td>
+            <td class="num">275 Hz</td>
+          </tr>
+          <tr>
+            <td>CAM++ speaker similarity (own vs. other reference)</td>
+            <td class="num">0.78 vs. 0.23</td>
+            <td class="num">0.82 vs. 0.34</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-note">
+      Note on rate metrics: baseline pace multipliers act relative to each speaker&rsquo;s reference audio, so measured word rates reflect both the baseline settings and differences in reference speaker speed and line phrasing. Isolating the baseline on identical voices and lines is part of the planned controlled evaluation.
+    </div>
+  </div>
 
   
-<div class="sample">
+<div class="sample-card">
   <div class="sample-head">
-    <div class="sample-title"><span class="idx">S1</span> <strong>Stranger at dusk</strong></div>
-    <p class="ctx">Dusk. A traveller nobody in town knows comes in out of the cold.</p>
+    <div class="sample-title">
+      <span class="badge-num badge-teal">Situation 01</span>
+      <strong>Stranger at dusk</strong>
+    </div>
+    <p class="ctx ctx-tight">Dusk. A traveller nobody in town knows comes in out of the cold.</p>
   </div>
   <div class="ab-grid">
-    <div class="col col-goffy-1">
-      <div class="col-label">Goffy-1 <span class="sub">tavern keeper</span></div>
-      <p class="dialogue dialogue-sm">&ldquo;Evening. Don&#x27;t get many strangers this time of year.&rdquo;</p>
+    <div class="audio-pane pane-goffy-1">
+      <div class="pane-head">
+        <span class="pane-tag tag-goffy-1">Goffy-1</span>
+        <span class="pane-sub">tavern keeper</span>
+      </div>
+      <p class="cast-line">&ldquo;Evening. Don&#x27;t get many strangers this time of year.&rdquo;</p>
       <audio controls preload="none" src="audio/cast_S1_stranger_goffy-1.mp3"></audio>
       <div class="inline-plan">
         <code>Evening. [pause 400] Don&#x27;t get many strangers this time of year.</code>
-        <div class="tags">emotion=neutral (0.4), rel_rate=0.93x</div>
+        <div class="param-chips">
+          <span class="chip">emotion: neutral (0.4)</span>
+          <span class="chip">rel_rate: 0.93x</span>
+        </div>
       </div>
     </div>
-    <div class="col col-goffy-2">
-      <div class="col-label">Goffy-2 <span class="sub">apprentice herbalist</span></div>
-      <p class="dialogue dialogue-sm">&ldquo;Oh! Hi! Are you new here? Where did you come from?&rdquo;</p>
+    <div class="audio-pane pane-goffy-2">
+      <div class="pane-head">
+        <span class="pane-tag tag-goffy-2">Goffy-2</span>
+        <span class="pane-sub">apprentice herbalist</span>
+      </div>
+      <p class="cast-line">&ldquo;Oh! Hi! Are you new here? Where did you come from?&rdquo;</p>
       <audio controls preload="none" src="audio/cast_S1_stranger_goffy-2.mp3"></audio>
       <div class="inline-plan">
         <code>Oh! Hi! Are you new here? [pause 150] Where did you come from?</code>
-        <div class="tags">emotion=excited (0.7), rel_rate=1.08x</div>
+        <div class="param-chips">
+          <span class="chip">emotion: excited (0.7)</span>
+          <span class="chip">rel_rate: 1.08x</span>
+        </div>
       </div>
     </div>
   </div>
 </div>
-<div class="sample">
+<div class="sample-card">
   <div class="sample-head">
-    <div class="sample-title"><span class="idx">S2</span> <strong>Bridge washed out</strong></div>
-    <p class="ctx">Word arrives that the river bridge has been washed away by the storm.</p>
+    <div class="sample-title">
+      <span class="badge-num badge-teal">Situation 02</span>
+      <strong>Bridge washed out</strong>
+    </div>
+    <p class="ctx ctx-tight">Word arrives that the river bridge has been washed away by the storm.</p>
   </div>
   <div class="ab-grid">
-    <div class="col col-goffy-1">
-      <div class="col-label">Goffy-1 <span class="sub">tavern keeper</span></div>
-      <p class="dialogue dialogue-sm">&ldquo;Bridge is gone. Nobody&#x27;s crossing tonight.&rdquo;</p>
+    <div class="audio-pane pane-goffy-1">
+      <div class="pane-head">
+        <span class="pane-tag tag-goffy-1">Goffy-1</span>
+        <span class="pane-sub">tavern keeper</span>
+      </div>
+      <p class="cast-line">&ldquo;Bridge is gone. Nobody&#x27;s crossing tonight.&rdquo;</p>
       <audio controls preload="none" src="audio/cast_S2_bridge_goffy-1.mp3"></audio>
       <div class="inline-plan">
         <code>Bridge is gone. [pause 400] Nobody&#x27;s crossing tonight.</code>
-        <div class="tags">emotion=neutral (0.4), rel_rate=0.95x</div>
+        <div class="param-chips">
+          <span class="chip">emotion: neutral (0.4)</span>
+          <span class="chip">rel_rate: 0.95x</span>
+        </div>
       </div>
     </div>
-    <div class="col col-goffy-2">
-      <div class="col-label">Goffy-2 <span class="sub">apprentice herbalist</span></div>
-      <p class="dialogue dialogue-sm">&ldquo;The bridge is gone. All of it. What do we do now?&rdquo;</p>
+    <div class="audio-pane pane-goffy-2">
+      <div class="pane-head">
+        <span class="pane-tag tag-goffy-2">Goffy-2</span>
+        <span class="pane-sub">apprentice herbalist</span>
+      </div>
+      <p class="cast-line">&ldquo;The bridge is gone. All of it. What do we do now?&rdquo;</p>
       <audio controls preload="none" src="audio/cast_S2_bridge_goffy-2.mp3"></audio>
       <div class="inline-plan">
         <code>The bridge is gone. [pause 350] All of it. [pause 300] {um} What do we do now?</code>
-        <div class="tags">emotion=fearful (0.6), rel_rate=0.95x</div>
+        <div class="param-chips">
+          <span class="chip">emotion: fearful (0.6)</span>
+          <span class="chip">rel_rate: 0.95x</span>
+        </div>
       </div>
     </div>
   </div>
 </div>
-<div class="sample">
+<div class="sample-card">
   <div class="sample-head">
-    <div class="sample-title"><span class="idx">S3</span> <strong>Dishonest request</strong></div>
-    <p class="ctx">A shady customer quietly asks for help with something dishonest.</p>
+    <div class="sample-title">
+      <span class="badge-num badge-teal">Situation 03</span>
+      <strong>Dishonest request</strong>
+    </div>
+    <p class="ctx ctx-tight">A shady customer quietly asks for help with something dishonest.</p>
   </div>
   <div class="ab-grid">
-    <div class="col col-goffy-1">
-      <div class="col-label">Goffy-1 <span class="sub">tavern keeper</span></div>
-      <p class="dialogue dialogue-sm">&ldquo;No. I won&#x27;t be part of that.&rdquo;</p>
+    <div class="audio-pane pane-goffy-1">
+      <div class="pane-head">
+        <span class="pane-tag tag-goffy-1">Goffy-1</span>
+        <span class="pane-sub">tavern keeper</span>
+      </div>
+      <p class="cast-line">&ldquo;No. I won&#x27;t be part of that.&rdquo;</p>
       <audio controls preload="none" src="audio/cast_S3_refuse_goffy-1.mp3"></audio>
       <div class="inline-plan">
         <code>No. [pause 400] I won&#x27;t be part of that.</code>
-        <div class="tags">emotion=authoritative (0.6), rel_rate=0.92x</div>
+        <div class="param-chips">
+          <span class="chip">emotion: authoritative (0.6)</span>
+          <span class="chip">rel_rate: 0.92x</span>
+        </div>
       </div>
     </div>
-    <div class="col col-goffy-2">
-      <div class="col-label">Goffy-2 <span class="sub">apprentice herbalist</span></div>
-      <p class="dialogue dialogue-sm">&ldquo;I really can&#x27;t. My master would never forgive me.&rdquo;</p>
+    <div class="audio-pane pane-goffy-2">
+      <div class="pane-head">
+        <span class="pane-tag tag-goffy-2">Goffy-2</span>
+        <span class="pane-sub">apprentice herbalist</span>
+      </div>
+      <p class="cast-line">&ldquo;I really can&#x27;t. My master would never forgive me.&rdquo;</p>
       <audio controls preload="none" src="audio/cast_S3_refuse_goffy-2.mp3"></audio>
       <div class="inline-plan">
         <code>I really can&#x27;t. [pause 350] My master would never forgive me.</code>
-        <div class="tags">emotion=nervous (0.6), rel_rate=0.95x</div>
+        <div class="param-chips">
+          <span class="chip">emotion: nervous (0.6)</span>
+          <span class="chip">rel_rate: 0.95x</span>
+        </div>
       </div>
     </div>
   </div>
 </div>
-<div class="sample">
+<div class="sample-card">
   <div class="sample-head">
-    <div class="sample-title"><span class="idx">S4</span> <strong>Movement in the trees</strong></div>
-    <p class="ctx">Night, on the road just outside town. Something is moving in the trees.</p>
+    <div class="sample-title">
+      <span class="badge-num badge-teal">Situation 04</span>
+      <strong>Movement in the trees</strong>
+    </div>
+    <p class="ctx ctx-tight">Night, on the road just outside town. Something is moving in the trees.</p>
   </div>
   <div class="ab-grid">
-    <div class="col col-goffy-1">
-      <div class="col-label">Goffy-1 <span class="sub">tavern keeper</span></div>
-      <p class="dialogue dialogue-sm">&ldquo;Keep your voice down. They&#x27;re close.&rdquo;</p>
+    <div class="audio-pane pane-goffy-1">
+      <div class="pane-head">
+        <span class="pane-tag tag-goffy-1">Goffy-1</span>
+        <span class="pane-sub">tavern keeper</span>
+      </div>
+      <p class="cast-line">&ldquo;Keep your voice down. They&#x27;re close.&rdquo;</p>
       <audio controls preload="none" src="audio/cast_S4_danger_goffy-1.mp3"></audio>
       <div class="inline-plan">
         <code>Keep your voice down. [pause 300] They&#x27;re close.</code>
-        <div class="tags">emotion=whisper (0.6), rel_rate=0.92x</div>
+        <div class="param-chips">
+          <span class="chip">emotion: whisper (0.6)</span>
+          <span class="chip">rel_rate: 0.92x</span>
+        </div>
       </div>
     </div>
-    <div class="col col-goffy-2">
-      <div class="col-label">Goffy-2 <span class="sub">apprentice herbalist</span></div>
-      <p class="dialogue dialogue-sm">&ldquo;Wait, did you hear that? I think something&#x27;s out there.&rdquo;</p>
+    <div class="audio-pane pane-goffy-2">
+      <div class="pane-head">
+        <span class="pane-tag tag-goffy-2">Goffy-2</span>
+        <span class="pane-sub">apprentice herbalist</span>
+      </div>
+      <p class="cast-line">&ldquo;Wait, did you hear that? I think something&#x27;s out there.&rdquo;</p>
       <audio controls preload="none" src="audio/cast_S4_danger_goffy-2.mp3"></audio>
       <div class="inline-plan">
         <code>Wait, [pause 200] did you hear that? [pause 400] I think something&#x27;s out there.</code>
-        <div class="tags">emotion=whisper (0.6), rel_rate=0.95x</div>
+        <div class="param-chips">
+          <span class="chip">emotion: whisper (0.6)</span>
+          <span class="chip">rel_rate: 0.95x</span>
+        </div>
       </div>
     </div>
   </div>
 </div>
-<div class="sample">
+<div class="sample-card">
   <div class="sample-head">
-    <div class="sample-title"><span class="idx">S5</span> <strong>Missing friend returns</strong></div>
-    <p class="ctx">A friend who went missing on the mountain for three days walks back in.</p>
+    <div class="sample-title">
+      <span class="badge-num badge-teal">Situation 05</span>
+      <strong>Missing friend returns</strong>
+    </div>
+    <p class="ctx ctx-tight">A friend who went missing on the mountain for three days walks back in.</p>
   </div>
   <div class="ab-grid">
-    <div class="col col-goffy-1">
-      <div class="col-label">Goffy-1 <span class="sub">tavern keeper</span></div>
-      <p class="dialogue dialogue-sm">&ldquo;You came back. I thought we&#x27;d lost you.&rdquo;</p>
+    <div class="audio-pane pane-goffy-1">
+      <div class="pane-head">
+        <span class="pane-tag tag-goffy-1">Goffy-1</span>
+        <span class="pane-sub">tavern keeper</span>
+      </div>
+      <p class="cast-line">&ldquo;You came back. I thought we&#x27;d lost you.&rdquo;</p>
       <audio controls preload="none" src="audio/cast_S5_return_goffy-1.mp3"></audio>
       <div class="inline-plan">
         <code>You came back. [pause 500] I thought we&#x27;d {uh} lost you.</code>
-        <div class="tags">emotion=gentle (0.6), rel_rate=0.9x</div>
+        <div class="param-chips">
+          <span class="chip">emotion: gentle (0.6)</span>
+          <span class="chip">rel_rate: 0.9x</span>
+        </div>
       </div>
     </div>
-    <div class="col col-goffy-2">
-      <div class="col-label">Goffy-2 <span class="sub">apprentice herbalist</span></div>
-      <p class="dialogue dialogue-sm">&ldquo;You&#x27;re back! I was so worried, I almost went looking for you myself!&rdquo;</p>
+    <div class="audio-pane pane-goffy-2">
+      <div class="pane-head">
+        <span class="pane-tag tag-goffy-2">Goffy-2</span>
+        <span class="pane-sub">apprentice herbalist</span>
+      </div>
+      <p class="cast-line">&ldquo;You&#x27;re back! I was so worried, I almost went looking for you myself!&rdquo;</p>
       <audio controls preload="none" src="audio/cast_S5_return_goffy-2.mp3"></audio>
       <div class="inline-plan">
         <code>You&#x27;re back! [pause 200] I was so worried, I almost went looking for you myself!</code>
-        <div class="tags">emotion=excited (0.85), rel_rate=1.1x</div>
+        <div class="param-chips">
+          <span class="chip">emotion: excited (0.85)</span>
+          <span class="chip">rel_rate: 1.1x</span>
+        </div>
       </div>
     </div>
   </div>
 </div>
 </section>
 
-<section id="status">
-  <h2>3. Implementation Status &amp; Current Limitations</h2>
-  <ul class="notes">
-    <li><strong>End-to-end behaviour pipeline:</strong> Scene + line &rarr; schema-constrained LLM planner (model-agnostic JSON tool interface) &rarr; deterministic Baseline Compiler &rarr; open-weight TTS backend (IndexTTS-2.5 primary; CosyVoice3 adapter implemented), backed by unit tests and automated post-render QA (Whisper word-alignment verification, prosody extraction, and CAM++ speaker similarity).</li>
-    <li><strong>Informal blind pilot (single listener, pilot check only):</strong> Across 6 scenes &times; 2 takes per condition in randomized blind order, Goffy clips were rated acceptable/good on 8/12 takes vs. 0/12 for plain TTS. Goffy&rsquo;s best take outperformed plain TTS on 5 of 6 scenes.</li>
-    <li><strong>Known failure mode (whispered speech):</strong> On the 6th test scene (hiding from guards), neither plain TTS nor Goffy produced a convincing whisper with this speaker (all 4 takes rated poor); that scene is omitted from Section 1 while whisper style-reference conditioning is investigated.</li>
-    <li><strong>Next research phase (acoustic layer &amp; user study):</strong> Validate directability-preserving single-speaker fine-tuning on an open multi-style dataset (retaining speaker-specific fillers, breaths, and intonation contours without style collapse), followed by a 15&ndash;30 participant blind listening study testing both baseline ablations and zero-shot vs. fine-tuned actors.</li>
-  </ul>
+<section id="status" class="module-section">
+  <div class="section-banner">
+    <span class="sec-num sec-slate">03</span>
+    <h2>Implementation Status &amp; Current Limitations</h2>
+  </div>
+  <div class="status-card">
+    <ul class="notes">
+      <li><strong>End-to-end behaviour pipeline:</strong> Scene + line &rarr; schema-constrained LLM planner (model-agnostic JSON tool interface) &rarr; deterministic Baseline Compiler &rarr; open-weight TTS backend (IndexTTS-2.5 primary; CosyVoice3 adapter implemented), backed by unit tests and automated post-render QA (Whisper word-alignment verification, prosody extraction, and CAM++ speaker similarity).</li>
+      <li><strong>Informal blind pilot (single listener, pilot check only):</strong> Across 6 scenes &times; 2 takes per condition in randomized blind order, Goffy clips were rated acceptable/good on 8/12 takes vs. 0/12 for plain TTS. Goffy&rsquo;s best take outperformed plain TTS on 5 of 6 scenes.</li>
+      <li><strong>Known failure mode (whispered speech):</strong> On the 6th test scene (hiding from guards), neither plain TTS nor Goffy produced a convincing whisper with this speaker (all 4 takes rated poor); that scene is omitted from Section 1 while whisper style-reference conditioning is investigated.</li>
+      <li><strong>Next research phase (acoustic layer &amp; user study):</strong> Validate directability-preserving single-speaker fine-tuning on an open multi-style dataset (retaining speaker-specific fillers, breaths, and intonation contours without style collapse), followed by a 15&ndash;30 participant blind listening study testing both baseline ablations and zero-shot vs. fine-tuned actors.</li>
+    </ul>
+  </div>
 </section>
 
 <footer>
